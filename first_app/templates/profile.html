@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+ <h2>Welcome to PRofile</h2>
+
+ <h1>{{uer}}<h1>
+<h2><a href='{% url 'changePass' %}'>Change Your PassWord</a></h2>
+<h2><a href='{% url 'passChange2' %}'>Password set with Out old password</a></h2>
+
+
+
+
+<form method="POST" class='w-[30%] m-auto space-y-3 grid grid-col-2 mt-10'>
+    {% csrf_token %}
+
+     {% for fm in form%}
+
+     <p> {{fm.label_tag}} </p>
+     {{fm}}
+      <p class='text-[20px] text-red-700'>{{fm.errors | striptags }}</p>
+
+      
+
+    {% endfor %}
+
+<button class='btn'>Sign_Up</button>
+
+   </form>
+
+{% endblock %}

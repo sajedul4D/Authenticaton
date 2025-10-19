@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+{% if messages %}
+
+    {% for m in messages %}
+
+    <div class="toast toast-center">
+  
+  <div class="alert alert-success">
+    <span>{{m}}</span>
+  </div>
+</div>
+    {% endfor %}
+
+    {% endif %}
+
+
+   <form method="POST" class='w-[30%] m-auto space-y-3 grid grid-col-2 mt-10'>
+    {% csrf_token %}
+
+     {% for fm in form%}
+
+     <p> {{fm.label_tag}} </p>
+     {{fm}}
+      <p class='text-[20px] text-red-700'>{{fm.errors | striptags }}</p>
+
+      
+
+    {% endfor %}
+
+<button class='btn'>Change Pass</button>
+
+   </form>
+
+
+
+{% endblock %}
